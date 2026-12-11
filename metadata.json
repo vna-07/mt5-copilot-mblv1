@@ -1,0 +1,6 @@
+{
+  "name": "Mbali • Live SAST Trading Co-Pilot",
+  "description": "Mobile-first SAST trading co-pilot PWA for beginner traders in South Africa with automated session routing, synthetic indices, risk-sized setups, and MT5 Mobile guidance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
