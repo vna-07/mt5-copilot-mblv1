@@ -2,6 +2,38 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      (function () {
+        function isExternalMetaMaskError(err, filename, msg) {
+          var text = String(msg || (err && err.message) || err || '');
+          var stack = String((err && err.stack) || filename || '');
+          return (
+            stack.indexOf('chrome-extension://') !== -1 &&
+            text.indexOf('Failed to connect to MetaMask') !== -1
+          );
+        }
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (isExternalMetaMaskError(e.error, e.filename, e.message)) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+        window.addEventListener(
+          'unhandledrejection',
+          function (e) {
+            if (isExternalMetaMaskError(e.reason, '', '')) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Mbali • Live SAST Trading Co-Pilot</title>
     <meta
